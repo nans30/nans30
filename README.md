@@ -1,6 +1,6 @@
 ## About Me
 
-<p align="left">
+<p align="center">
   <img src="./about-me.png" alt="bingung nulis bio" width="240" /><br />
   <em>gk tau mw isi apaan</em>
 </p>
