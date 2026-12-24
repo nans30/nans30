@@ -1,5 +1,10 @@
 ## About Me
 
+<p align="left">
+  <img src="./assets/about-me.jpg" alt="SpongeBob bingung nulis bio" width="240" /><br />
+  <em>gk tau mw isi apaan</em>
+</p>
+
 ### Languages and Tools:
 
 <p align="left">
