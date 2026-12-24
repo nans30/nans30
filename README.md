@@ -1,7 +1,7 @@
 ## About Me
 
 <p align="left">
-  <img src="./assets/about-me.png" alt="SpongeBob bingung nulis bio" width="240" /><br />
+  <img src="./assets/about-me.png" alt="bingung nulis bio" width="240" /><br />
   <em>gk tau mw isi apaan</em>
 </p>
 
