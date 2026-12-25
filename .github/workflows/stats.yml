@@ -24,68 +24,23 @@ jobs:
           const query = `
             query($login: String!) {
               user(login: $login) {
-                followers { totalCount }
                 repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
                   totalCount
                   nodes {
-                    name
-                    stargazerCount
                     languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
                       edges {
                         size
-                        node { name color }
+                        node { name }
                       }
                     }
                   }
                 }
                 contributionsCollection {
                   totalCommitContributions
-                  totalPullRequestContributions
-                  totalIssueContributions
-                  contributionCalendar {
-                    weeks {
-                      contributionDays {
-                        date
-                        contributionCount
-                      }
-                    }
-                  }
                 }
               }
             }
           `;
-
-          function smoothPath(pts, maxY) {
-            if (pts.length < 2) return "";
-            let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
-            for (let i = 0; i < pts.length - 1; i++) {
-              const p0 = pts[Math.max(0, i - 1)];
-              const p1 = pts[i];
-              const p2 = pts[i + 1];
-              const p3 = pts[Math.min(pts.length - 1, i + 2)];
-              const t = 0.28;
-              let cp1x = p1.x + (p2.x - p0.x) * t;
-              let cp1y = Math.min(maxY, p1.y + (p2.y - p0.y) * t);
-              let cp2x = p2.x - (p3.x - p1.x) * t;
-              let cp2y = Math.min(maxY, p2.y - (p3.y - p1.y) * t);
-              if (p1.count === 0 && p2.count === 0) {
-                cp1y = maxY;
-                cp2y = maxY;
-              }
-              d += ` C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
-            }
-            return d;
-          }
-
-          function codexFrame(w, h) {
-            return `
-            <rect width="${w}" height="${h}" rx="6" fill="#0d1117" stroke="#2b2f36" stroke-width="1"/>
-            <rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="3" fill="none" stroke="#1b2028" stroke-width="1"/>
-            <polygon points="10,6 13,9 10,12 7,9" fill="#cfa54a" opacity="0.85"/>
-            <polygon points="${w - 10},6 ${w - 7},9 ${w - 10},12 ${w - 13},9" fill="#cfa54a" opacity="0.85"/>
-            <polygon points="10,${h - 12} 13,${h - 9} 10,${h - 6} 7,${h - 9}" fill="#cfa54a" opacity="0.85"/>
-            <polygon points="${w - 10},${h - 12} ${w - 7},${h - 9} ${w - 10},${h - 6} ${w - 13},${h - 9}" fill="#cfa54a" opacity="0.85"/>`;
-          }
 
           (async () => {
             const res = await fetch("https://api.github.com/graphql", {
@@ -101,10 +56,7 @@ jobs:
             if (!user) throw new Error("Failed to fetch GitHub GraphQL stats");
 
             const repos = user.repositories.nodes || [];
-            const stars = repos.reduce((acc, r) => acc + (r.stargazerCount || 0), 0);
             const commits = user.contributionsCollection.totalCommitContributions;
-            const prs = user.contributionsCollection.totalPullRequestContributions;
-            const issues = user.contributionsCollection.totalIssueContributions;
             const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
             const langMap = new Map();
@@ -119,103 +71,41 @@ jobs:
             const totalSize = topLangs.reduce((acc, [, v]) => acc + v.size, 0) || 1;
             const kcdColors = ["#a8282a", "#cfa54a", "#9ba3ae", "#7a643d", "#5b6470", "#434a54"];
 
-            const CW = 860, CH = 216;
+            const CW = 860, CH = 204;
             const langBars = topLangs.map(([name, v], i) => {
               const pct = (v.size / totalSize) * 100;
-              const y = 66 + i * 24;
+              const y = 72 + i * 22;
               const barW = Math.max(6, (pct / 100) * 230);
               return `
-              <text x="458" y="${y + 10}" fill="#e6dfd3" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="12">${esc(name)}</text>
-              <rect x="548" y="${y + 2}" width="230" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width="0.6"/>
-              <rect x="548" y="${y + 2}" width="${barW.toFixed(1)}" height="8" rx="2" fill="${kcdColors[i % kcdColors.length]}"/>
-              <text x="832" y="${y + 10}" text-anchor="end" fill="#9ca3af" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="11.5">${pct.toFixed(1)}%</text>`;
+              <text x="458" y="${y}" fill="#e6dfd3" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="12">${esc(name)}</text>
+              <rect x="548" y="${y - 8}" width="230" height="8" rx="2" fill="#161b22" stroke="#21262d" stroke-width="0.6"/>
+              <rect x="548" y="${y - 8}" width="${barW.toFixed(1)}" height="8" rx="2" fill="${kcdColors[i % kcdColors.length]}"/>
+              <text x="832" y="${y}" text-anchor="end" fill="#9ca3af" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="11.5">${pct.toFixed(1)}%</text>`;
             }).join("");
 
-            const codexStatsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CW}" height="${CH}" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="GitHub Overview and Most Used Languages">
-            ${codexFrame(CW, CH)}
+            const codexStatsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CW}" height="${CH}" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="GitHub Ledger and Language Masteries">
+              <rect width="${CW}" height="${CH}" rx="6" fill="#0d1117" stroke="#2b2f36" stroke-width="1"/>
+              <rect x="6" y="6" width="${CW - 12}" height="${CH - 12}" rx="3" fill="none" stroke="#1b2028" stroke-width="1"/>
+              <polygon points="10,6 13,9 10,12 7,9" fill="#cfa54a" opacity="0.85"/>
+              <polygon points="${CW - 10},6 ${CW - 7},9 ${CW - 10},12 ${CW - 13},9" fill="#cfa54a" opacity="0.85"/>
+              <polygon points="10,${CH - 12} 13,${CH - 9} 10,${CH - 6} 7,${CH - 9}" fill="#cfa54a" opacity="0.85"/>
+              <polygon points="${CW - 10},${CH - 12} ${CW - 7},${CH - 9} ${CW - 10},${CH - 6} ${CW - 13},${CH - 9}" fill="#cfa54a" opacity="0.85"/>
               <text x="28" y="35" fill="#cfa54a" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" letter-spacing="1.2">GITHUB LEDGER</text>
               <line x1="28" y1="45" x2="404" y2="45" stroke="#21262d" stroke-width="1"/>
-              <rect x="28" y="60" width="168" height="72" rx="4" fill="#131820" stroke="#262c36" stroke-width="1"/>
-              <text x="44" y="96" fill="#e6dfd3" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700">${commits}</text>
-              <text x="44" y="118" fill="#8b949e" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="11.5">Commits (Last 12 mo)</text>
-              <rect x="208" y="60" width="196" height="72" rx="4" fill="#131820" stroke="#262c36" stroke-width="1"/>
-              <text x="224" y="96" fill="#cfa54a" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700">${user.repositories.totalCount}</text>
-              <text x="224" y="118" fill="#8b949e" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="11.5">Public Repositories</text>
-              <g font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="12.5">
-                <text x="28" y="162" fill="#8b949e">Total Stars</text>
-                <text x="196" y="162" text-anchor="end" fill="#e6dfd3" font-weight="600">${stars}</text>
-                <text x="208" y="162" fill="#8b949e">Followers</text>
-                <text x="404" y="162" text-anchor="end" fill="#e6dfd3" font-weight="600">${user.followers.totalCount}</text>
-                <line x1="28" y1="173" x2="404" y2="173" stroke="#1b2028" stroke-width="1"/>
-                <text x="28" y="193" fill="#8b949e">Pull Requests (1y)</text>
-                <text x="196" y="193" text-anchor="end" fill="#e6dfd3" font-weight="600">${prs}</text>
-                <text x="208" y="193" fill="#8b949e">Issues (1y)</text>
-                <text x="404" y="193" text-anchor="end" fill="#e6dfd3" font-weight="600">${issues}</text>
-              </g>
+              <rect x="28" y="66" width="180" height="106" rx="4" fill="#131820" stroke="#262c36" stroke-width="1"/>
+              <text x="48" y="116" fill="#e6dfd3" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700">${commits}</text>
+              <text x="48" y="144" fill="#8b949e" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="12">Commits (Last 12 mo)</text>
+              <rect x="220" y="66" width="184" height="106" rx="4" fill="#131820" stroke="#262c36" stroke-width="1"/>
+              <text x="240" y="116" fill="#cfa54a" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700">${user.repositories.totalCount}</text>
+              <text x="240" y="144" fill="#8b949e" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="12">Public Repositories</text>
               <line x1="430" y1="24" x2="430" y2="${CH - 24}" stroke="#21262d" stroke-width="1"/>
               <text x="458" y="35" fill="#cfa54a" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" letter-spacing="1.2">LANGUAGE MASTERIES</text>
               <line x1="458" y1="45" x2="${CW - 28}" y2="45" stroke="#21262d" stroke-width="1"/>
             ${langBars}
             </svg>`;
 
-            const allDays = (user.contributionsCollection.contributionCalendar?.weeks || [])
-              .flatMap((w) => w.contributionDays || []);
-            const days = allDays.slice(-31);
-            const AW = 860, AH = 248, padL = 52, padR = 28, padT = 62, padB = 42;
-            const plotW = AW - padL - padR, plotH = AH - padT - padB;
-            const baselineY = padT + plotH;
-            const total30 = days.reduce((s, d) => s + d.contributionCount, 0);
-            const peakDay = days.reduce((best, d) => (d.contributionCount > best.contributionCount ? d : best), { contributionCount: 0, date: "" });
-            const yMax = Math.ceil(Math.max(5, peakDay.contributionCount) / 5) * 5;
-            const pts = days.map((d, i) => ({
-              x: padL + (i / Math.max(1, days.length - 1)) * plotW,
-              y: baselineY - (d.contributionCount / yMax) * plotH,
-              count: d.contributionCount,
-              date: d.date,
-            }));
-            const curve = smoothPath(pts, baselineY);
-            const area = pts.length ? `${curve} L${pts[pts.length - 1].x.toFixed(1)},${baselineY.toFixed(1)} L${pts[0].x.toFixed(1)},${baselineY.toFixed(1)} Z` : "";
-            let grid = "";
-            for (let i = 0; i <= 5; i++) {
-              const val = Math.round((yMax / 5) * i);
-              const y = baselineY - (i / 5) * plotH;
-              grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${AW - padR}" y2="${y.toFixed(1)}" stroke="#1b2028" stroke-width="1" stroke-dasharray="${i === 0 ? "none" : "3,4"}"/>`;
-              grid += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8b949e" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="11">${val}</text>`;
-            }
-            const xLabels = pts.map((p, i) => (i % 5 === 0 || i === pts.length - 1)
-              ? `<text x="${p.x.toFixed(1)}" y="${AH - 16}" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="11">${p.date.slice(5)}</text>`
-              : "").join("");
-            const peakPt = pts.find((p) => p.date === peakDay.date) || pts[0];
-            const peakMarker = peakDay.contributionCount > 0 && peakPt ? `
-              <circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="5" fill="#a8282a" stroke="#e6dfd3" stroke-width="1.5"/>
-              <text x="${(peakPt.x + 12).toFixed(1)}" y="${(peakPt.y + 4).toFixed(1)}" text-anchor="start" fill="#e6dfd3" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="11" font-weight="600">${peakDay.contributionCount}</text>` : "";
-            const activeDots = pts
-              .filter((p) => p.count > 0 && p.date !== peakDay.date)
-              .map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="#cfa54a" stroke="#0d1117" stroke-width="1"/>`).join("");
-
-            const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${AW}" height="${AH}" viewBox="0 0 ${AW} ${AH}" role="img" aria-label="Daily commits over the last 30 days">
-              <defs>
-                <linearGradient id="kcdVelvet" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#a8282a" stop-opacity="0.38"/>
-                  <stop offset="65%" stop-color="#a8282a" stop-opacity="0.10"/>
-                  <stop offset="100%" stop-color="#0d1117" stop-opacity="0.0"/>
-                </linearGradient>
-              </defs>
-            ${codexFrame(AW, AH)}
-              <text x="28" y="35" fill="#cfa54a" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" letter-spacing="1.2">CONTRIBUTION CHRONICLE</text>
-              <text x="${AW - 28}" y="35" text-anchor="end" fill="#8b949e" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="11.5">Last 30 Days  ·  <tspan fill="#e6dfd3" font-weight="600">${total30}</tspan> commits  ·  Peak <tspan fill="#cfa54a" font-weight="600">${peakDay.contributionCount}</tspan>/day</text>
-              <line x1="28" y1="45" x2="${AW - 28}" y2="45" stroke="#21262d" stroke-width="1"/>
-              ${grid}
-              <path d="${area}" fill="url(#kcdVelvet)"/>
-              <path d="${curve}" fill="none" stroke="#cfa54a" stroke-width="2.2" stroke-linecap="round"/>
-              ${activeDots}
-              ${peakMarker}
-              ${xLabels}
-            </svg>`;
-
             const fs = await import("node:fs/promises");
             await fs.writeFile("profile/codex-stats.svg", codexStatsSvg);
-            await fs.writeFile("profile/activity-graph.svg", activitySvg);
           })();
           EOF
 
