@@ -6,7 +6,7 @@
 <h3 align="center">Full-Stack Developer</h3>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3000&pause=1000&color=D4A843&center=true&vCenter=true&width=460&lines=Forging+Clean+Code+in+Bohemia;Full-Stack+Web+Developer;Jesus+Christ+Be+Praised+%E2%80%94+Let's+Ship" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3000&pause=1000&color=D4A843&center=true&vCenter=true&width=460&lines=Forging+Clean+Code+in+Bohemia;Full-Stack+Web+Developer;Crafting+Software+That+Lasts" alt="Typing SVG" />
 </p>
 
 <p align="center">
