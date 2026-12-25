@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="104" viewBox="0 0 860 104" role="img" aria-label="Ciarán, Full-Stack Developer">
+  <defs>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfa54a" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f2d68a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#cfa54a" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ruleClip">
+      <rect x="250" y="13" width="360" height="3"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .ember {
+      opacity: 0;
+      animation: emberRise 5.6s ease-in-out infinite;
+    }
+    .e1 { animation-delay: 0s; animation-duration: 5.2s; }
+    .e2 { animation-delay: 1.4s; animation-duration: 6.1s; }
+    .e3 { animation-delay: 2.7s; animation-duration: 5.5s; }
+    .e4 { animation-delay: 0.8s; animation-duration: 6.4s; }
+    .e5 { animation-delay: 3.6s; animation-duration: 5.0s; }
+    .e6 { animation-delay: 2.1s; animation-duration: 6.0s; }
+    .e7 { animation-delay: 4.3s; animation-duration: 5.8s; }
+
+    @keyframes emberRise {
+      0%   { transform: translate(0px, 18px) scale(0.7); opacity: 0; }
+      20%  { opacity: 0.85; }
+      70%  { opacity: 0.45; }
+      100% { transform: translate(8px, -22px) scale(0.3); opacity: 0; }
+    }
+
+    .sheen {
+      animation: sheenSweep 6.5s ease-in-out infinite;
+    }
+    @keyframes sheenSweep {
+      0%, 55% { transform: translateX(-160px); opacity: 0; }
+      65%     { opacity: 1; }
+      92%     { transform: translateX(420px); opacity: 0.9; }
+      100%    { transform: translateX(460px); opacity: 0; }
+    }
+
+    .diamond {
+      transform-origin: 430px 14px;
+      animation: diamondBreath 4.8s ease-in-out infinite;
+    }
+    @keyframes diamondBreath {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50%      { opacity: 1; transform: scale(1.16); }
+    }
+
+    .title-group { transition: opacity 0.25s ease; }
+    .title-group:hover { opacity: 0.92; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ember, .sheen, .diamond { animation: none; }
+      .ember { opacity: 0; }
+    }
+  </style>
+
+  <rect width="860" height="104" fill="#0d1117"/>
+
+  <!-- Subtle forge embers rising around the nameplate -->
+  <g>
+    <circle class="ember e1" cx="318" cy="54" r="1.6" fill="#cfa54a"/>
+    <circle class="ember e2" cx="362" cy="64" r="1.3" fill="#c93b3b"/>
+    <circle class="ember e3" cx="404" cy="46" r="1.4" fill="#f2d68a"/>
+    <circle class="ember e4" cx="458" cy="58" r="1.5" fill="#cfa54a"/>
+    <circle class="ember e5" cx="496" cy="50" r="1.2" fill="#c93b3b"/>
+    <circle class="ember e6" cx="542" cy="62" r="1.6" fill="#cfa54a"/>
+    <circle class="ember e7" cx="340" cy="44" r="1.1" fill="#f2d68a"/>
+  </g>
+
+  <!-- Forged hairline rule + gentle metallic sheen -->
+  <line x1="250" y1="14" x2="408" y2="14" stroke="#2b2f36" stroke-width="1"/>
+  <line x1="452" y1="14" x2="610" y2="14" stroke="#2b2f36" stroke-width="1"/>
+  <g clip-path="url(#ruleClip)">
+    <rect class="sheen" x="250" y="13" width="110" height="3" fill="url(#sheenGrad)"/>
+  </g>
+  <polygon class="diamond" points="430,9 435,14 430,19 425,14" fill="#cfa54a"/>
+
+  <g class="title-group">
+    <text x="430" y="58" text-anchor="middle" fill="#e6dfd3" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="1.5">Ciarán</text>
+    <text x="430" y="84" text-anchor="middle" fill="#cfa54a" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="3.6">FULL-STACK DEVELOPER</text>
+  </g>
+</svg>

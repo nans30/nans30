@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#-"><img src="./profile/header.svg" alt="Ciarán, Full-Stack Developer" width="860" height="96" /></a>
+  <a href="#-"><img src="./profile/header-codex.svg" alt="Ciarán, Full-Stack Developer" width="860" height="104" /></a>
 </p>
 
 ### About
@@ -33,7 +33,7 @@ I care about readable code, interfaces that hold up on small screens, and shippi
 </p>
 
 <p align="center">
-  <a href="#-"><img src="./profile/ledger.svg" alt="GitHub Ledger and Language Masteries" width="860" height="204" /></a>
+  <a href="#-"><img src="./profile/ledger-codex.svg" alt="GitHub Ledger and Language Masteries" width="860" height="204" /></a>
 </p>
 
 <!--
