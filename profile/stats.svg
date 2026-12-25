@@ -1,13 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="175" viewBox="0 0 430 175">
-  <rect width="430" height="175" rx="10" fill="#0d1117" stroke="#4a3b22" stroke-width="1.2"/>
-  <rect x="20" y="0" width="90" height="3" rx="1.5" fill="#9e2a2b"/>
-  <text x="20" y="34" fill="#d4a843" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">nans30's Chronicle</text>
-  <g fill="#b8b2a6" font-family="Segoe UI, Arial, sans-serif" font-size="13">
-    <text x="20" y="66">Total Stars: <tspan font-weight="700" fill="#f5e6c8">4</tspan></text>
-    <text x="20" y="92">Commits (1y): <tspan font-weight="700" fill="#f5e6c8">326</tspan></text>
-    <text x="20" y="118">Pull Requests (1y): <tspan font-weight="700" fill="#f5e6c8">0</tspan></text>
-    <text x="20" y="144">Issues (1y): <tspan font-weight="700" fill="#f5e6c8">0</tspan></text>
-    <text x="230" y="66">Public Repos: <tspan font-weight="700" fill="#f5e6c8">33</tspan></text>
-    <text x="230" y="92">Followers: <tspan font-weight="700" fill="#f5e6c8">11</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="172" viewBox="0 0 424 172" role="img" aria-label="nans30 GitHub Stats">
+  <rect width="424" height="172" rx="8" fill="#0d1117" stroke="#2b2f36" stroke-width="1"/>
+  <text x="22" y="34" fill="#cfa54a" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" letter-spacing="0.6">GitHub Overview</text>
+  <line x1="22" y1="45" x2="402" y2="45" stroke="#21262d" stroke-width="1"/>
+  <g fill="#9ca3af" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="13">
+    <text x="22" y="74">Commits (1y)</text>
+    <text x="190" y="74" text-anchor="end" font-weight="700" fill="#e6dfd3">326</text>
+    <text x="22" y="102">Total Stars</text>
+    <text x="190" y="102" text-anchor="end" font-weight="700" fill="#e6dfd3">4</text>
+    <text x="22" y="130">Pull Requests (1y)</text>
+    <text x="190" y="130" text-anchor="end" font-weight="700" fill="#e6dfd3">0</text>
+    <text x="22" y="156">Issues (1y)</text>
+    <text x="190" y="156" text-anchor="end" font-weight="700" fill="#e6dfd3">0</text>
+
+    <line x1="214" y1="60" x2="214" y2="156" stroke="#21262d" stroke-width="1"/>
+
+    <text x="236" y="74">Public Repos</text>
+    <text x="402" y="74" text-anchor="end" font-weight="700" fill="#e6dfd3">33</text>
+    <text x="236" y="102">Followers</text>
+    <text x="402" y="102" text-anchor="end" font-weight="700" fill="#e6dfd3">11</text>
   </g>
 </svg>

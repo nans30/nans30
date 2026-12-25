@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="108" viewBox="0 0 860 108" role="img" aria-label="Ciarán, Full-Stack Developer">
+  <rect width="860" height="108" fill="#0d1117"/>
+  <line x1="280" y1="12" x2="405" y2="12" stroke="#2b2f36" stroke-width="1"/>
+  <polygon points="430,7 435,12 430,17 425,12" fill="#cfa54a"/>
+  <line x1="455" y1="12" x2="580" y2="12" stroke="#2b2f36" stroke-width="1"/>
+  <text x="430" y="54" text-anchor="middle" fill="#e6dfd3" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="1.5">Ciarán</text>
+  <text x="430" y="82" text-anchor="middle" fill="#cfa54a" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="3.2">FULL-STACK DEVELOPER  ·  BOHEMIA EDITION</text>
+  <line x1="360" y1="98" x2="500" y2="98" stroke="#a8282a" stroke-width="1.5"/>
+</svg>
