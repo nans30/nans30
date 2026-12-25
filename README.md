@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./profile/header.svg" alt="Ciarán, Full-Stack Developer" width="860" height="108" />
+  <img src="./profile/header.svg" alt="Ciarán, Full-Stack Developer" width="860" height="96" />
 </p>
 
 ### About
@@ -21,18 +21,17 @@ I care about readable code, interfaces that hold up on small screens, and shippi
 ### Stack
 
 <p align="center">
-  <img src="./profile/stack.svg" alt="Tech stack: HTML5, CSS3, Bootstrap, JavaScript, TypeScript, React, Next.js, PHP, Laravel, Rust, Git, GitHub" width="860" height="148" />
+  <img src="./profile/stack.svg" alt="Arsenal and Tools: HTML5, CSS3, Bootstrap, JavaScript, TypeScript, React, Next.js, PHP, Laravel, Rust, Git, GitHub" width="860" height="232" />
 </p>
 
 ### Activity
 
 <p align="center">
-  <img src="./profile/activity-graph.svg" alt="Contributions per day over the last 30 days" width="860" height="240" />
+  <img src="./profile/activity-graph.svg" alt="Contribution Chronicle over the last 30 days" width="860" height="248" />
 </p>
 
 <p align="center">
-  <img src="./profile/stats.svg" alt="GitHub Overview" width="424" height="172" />
-  <img src="./profile/top-langs.svg" alt="Most Used Languages" width="424" height="172" />
+  <img src="./profile/codex-stats.svg" alt="GitHub Ledger and Language Masteries" width="860" height="216" />
 </p>
 
 <!--
