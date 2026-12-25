@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="175" viewBox="0 0 430 175">
-    <rect width="430" height="175" rx="10" fill="#0d1117" stroke="#30363d"/>
-    <text x="20" y="34" fill="#58a6ff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">nans30's GitHub Stats</text>
-    <g fill="#c9d1d9" font-family="Segoe UI, Arial, sans-serif" font-size="13">
-      <text x="20" y="66">Total Stars: <tspan font-weight="700" fill="#ffffff">4</tspan></text>
-      <text x="20" y="92">Commits (1y): <tspan font-weight="700" fill="#ffffff">326</tspan></text>
-      <text x="20" y="118">Pull Requests (1y): <tspan font-weight="700" fill="#ffffff">0</tspan></text>
-      <text x="20" y="144">Issues (1y): <tspan font-weight="700" fill="#ffffff">0</tspan></text>
-      <text x="230" y="66">Public Repos: <tspan font-weight="700" fill="#ffffff">33</tspan></text>
-      <text x="230" y="92">Followers: <tspan font-weight="700" fill="#ffffff">11</tspan></text>
-    </g>
-  </svg>
+  <rect width="430" height="175" rx="10" fill="#0d1117" stroke="#4a3b22" stroke-width="1.2"/>
+  <rect x="20" y="0" width="90" height="3" rx="1.5" fill="#9e2a2b"/>
+  <text x="20" y="34" fill="#d4a843" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">nans30's Chronicle</text>
+  <g fill="#b8b2a6" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+    <text x="20" y="66">Total Stars: <tspan font-weight="700" fill="#f5e6c8">4</tspan></text>
+    <text x="20" y="92">Commits (1y): <tspan font-weight="700" fill="#f5e6c8">326</tspan></text>
+    <text x="20" y="118">Pull Requests (1y): <tspan font-weight="700" fill="#f5e6c8">0</tspan></text>
+    <text x="20" y="144">Issues (1y): <tspan font-weight="700" fill="#f5e6c8">0</tspan></text>
+    <text x="230" y="66">Public Repos: <tspan font-weight="700" fill="#f5e6c8">33</tspan></text>
+    <text x="230" y="92">Followers: <tspan font-weight="700" fill="#f5e6c8">11</tspan></text>
+  </g>
+</svg>

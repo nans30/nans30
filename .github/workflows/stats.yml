@@ -42,6 +42,14 @@ jobs:
                   totalCommitContributions
                   totalPullRequestContributions
                   totalIssueContributions
+                  contributionCalendar {
+                    weeks {
+                      contributionDays {
+                        date
+                        contributionCount
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -69,15 +77,16 @@ jobs:
             const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
             const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="430" height="175" viewBox="0 0 430 175">
-              <rect width="430" height="175" rx="10" fill="#0d1117" stroke="#30363d"/>
-              <text x="20" y="34" fill="#58a6ff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">${esc(process.env.GH_USER)}'s GitHub Stats</text>
-              <g fill="#c9d1d9" font-family="Segoe UI, Arial, sans-serif" font-size="13">
-                <text x="20" y="66">Total Stars: <tspan font-weight="700" fill="#ffffff">${stars}</tspan></text>
-                <text x="20" y="92">Commits (1y): <tspan font-weight="700" fill="#ffffff">${commits}</tspan></text>
-                <text x="20" y="118">Pull Requests (1y): <tspan font-weight="700" fill="#ffffff">${prs}</tspan></text>
-                <text x="20" y="144">Issues (1y): <tspan font-weight="700" fill="#ffffff">${issues}</tspan></text>
-                <text x="230" y="66">Public Repos: <tspan font-weight="700" fill="#ffffff">${user.repositories.totalCount}</tspan></text>
-                <text x="230" y="92">Followers: <tspan font-weight="700" fill="#ffffff">${user.followers.totalCount}</tspan></text>
+              <rect width="430" height="175" rx="10" fill="#0d1117" stroke="#4a3b22" stroke-width="1.2"/>
+              <rect x="20" y="0" width="90" height="3" rx="1.5" fill="#9e2a2b"/>
+              <text x="20" y="34" fill="#d4a843" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">${esc(process.env.GH_USER)}'s Chronicle</text>
+              <g fill="#b8b2a6" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+                <text x="20" y="66">Total Stars: <tspan font-weight="700" fill="#f5e6c8">${stars}</tspan></text>
+                <text x="20" y="92">Commits (1y): <tspan font-weight="700" fill="#f5e6c8">${commits}</tspan></text>
+                <text x="20" y="118">Pull Requests (1y): <tspan font-weight="700" fill="#f5e6c8">${prs}</tspan></text>
+                <text x="20" y="144">Issues (1y): <tspan font-weight="700" fill="#f5e6c8">${issues}</tspan></text>
+                <text x="230" y="66">Public Repos: <tspan font-weight="700" fill="#f5e6c8">${user.repositories.totalCount}</tspan></text>
+                <text x="230" y="92">Followers: <tspan font-weight="700" fill="#f5e6c8">${user.followers.totalCount}</tspan></text>
               </g>
             </svg>`;
 
@@ -111,16 +120,60 @@ jobs:
             }).join("");
 
             const langsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="430" height="175" viewBox="0 0 430 175">
-              <rect width="430" height="175" rx="10" fill="#0d1117" stroke="#30363d"/>
-              <text x="20" y="34" fill="#58a6ff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Most Used Languages</text>
+              <rect width="430" height="175" rx="10" fill="#0d1117" stroke="#4a3b22" stroke-width="1.2"/>
+              <rect x="20" y="0" width="90" height="3" rx="1.5" fill="#9e2a2b"/>
+              <text x="20" y="34" fill="#d4a843" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Most Used Languages</text>
               <clipPath id="barClip"><rect x="20" y="60" width="390" height="10" rx="5"/></clipPath>
               <g clip-path="url(#barClip)">${barSegments}</g>
               ${legend}
             </svg>`;
 
+            const allDays = (user.contributionsCollection.contributionCalendar?.weeks || [])
+              .flatMap((w) => w.contributionDays || []);
+            const days = allDays.slice(-31);
+            const W = 860, H = 260, padL = 56, padR = 28, padT = 56, padB = 46;
+            const plotW = W - padL - padR, plotH = H - padT - padB;
+            const maxVal = Math.max(5, ...days.map((d) => d.contributionCount));
+            const yMax = Math.ceil(maxVal / 5) * 5;
+            const pts = days.map((d, i) => ({
+              x: padL + (i / Math.max(1, days.length - 1)) * plotW,
+              y: padT + plotH - (d.contributionCount / yMax) * plotH,
+              date: d.date,
+            }));
+            const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+            const areaPath = pts.length ? `${linePath} L${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z` : "";
+            let grid = "";
+            for (let i = 0; i <= 5; i++) {
+              const val = Math.round((yMax / 5) * i);
+              const y = padT + plotH - (i / 5) * plotH;
+              grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#21262d" stroke-width="1"/>`;
+              grid += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8b949e" font-family="Segoe UI, Arial, sans-serif" font-size="11">${val}</text>`;
+            }
+            const xLabels = pts.map((p, i) => (i % 5 === 0 || i === pts.length - 1)
+              ? `<text x="${p.x.toFixed(1)}" y="${H - 18}" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Arial, sans-serif" font-size="11">${p.date.slice(5)}</text>`
+              : "").join("");
+            const dots = pts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="#c93b3b" stroke="#0d1117" stroke-width="1.2"/>`).join("");
+            const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+              <defs>
+                <linearGradient id="kcdArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9e2a2b" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#0d1117" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <rect width="${W}" height="${H}" rx="10" fill="#0d1117" stroke="#4a3b22" stroke-width="1.2"/>
+              <rect x="${W / 2 - 70}" y="0" width="140" height="3" rx="1.5" fill="#9e2a2b"/>
+              <text x="${W / 2}" y="32" text-anchor="middle" fill="#d4a843" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Ciarán&#39;s Contribution Chronicle (Last 30 Days)</text>
+              ${grid}
+              <path d="${areaPath}" fill="url(#kcdArea)"/>
+              <path d="${linePath}" fill="none" stroke="#d4a843" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+              ${dots}
+              ${xLabels}
+            </svg>`;
+
             const fs = await import("node:fs/promises");
             await fs.writeFile("profile/stats.svg", statsSvg);
             await fs.writeFile("profile/top-langs.svg", langsSvg);
+            await fs.writeFile("profile/activity-graph.svg", activitySvg);
           })();
           EOF
 

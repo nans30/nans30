@@ -1,30 +1,79 @@
-## About Me
+<p align="center">
+  <img src="./assets/kcd2-banner.png" alt="Kingdom Come: Deliverance II — Bohemian Banner" width="100%" />
+</p>
+
+<h1 align="center">Hi 👋, I'm Ciarán</h1>
+<h3 align="center">Full-Stack Developer</h3>
 
 <p align="center">
-  <img src="./about-me.png" alt="bingung nulis bio" width="240" /><br />
-  <em>gk tau mw isi apaan</em>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3000&pause=1000&color=D4A843&center=true&vCenter=true&width=460&lines=Forging+Clean+Code+in+Bohemia;Full-Stack+Web+Developer;Jesus+Christ+Be+Praised+%E2%80%94+Let's+Ship" alt="Typing SVG" />
 </p>
 
-### Languages and Tools:
-
-<p align="left">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
-  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" />
-  <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+<p align="center">
+  Building reliable, fast web applications with clean architecture and sharp craft.
 </p>
 
-### Stats
+---
 
-<p align="left">
-  <img height="165" src="./profile/stats.svg" alt="GitHub Stats" />
+<h2 align="center">⚔️ About Me</h2>
+
+<img align="right" src="./assets/kcd2-knight.png" alt="KCD2 Knight Pixel Art" width="235" />
+
+**Ciarán**, here — a **Full-Stack Developer** focused on crafting modern, responsive web applications from frontend interfaces to solid backend systems.
+
+I enjoy building clean, production-ready web apps with **TypeScript, React, Next.js**, and **Laravel**, while continuously leveling up my engineering craft.
+
+Currently exploring **Rust**, sharpening my full-stack architecture, and obsessing over the small details that make software feel great to use.
+
+My rule is simple: write clean code, build reliable software, and ship with honor.
+
+<br clear="right" />
+
+---
+
+<h2 align="center">🛡️ Connect</h2>
+
+<p align="center">
+  <a href="https://github.com/nans30" target="_blank">
+    <img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub" height="44" />
+  </a>
+  <!-- Uncomment & isi link di bawah kapan saja jika ingin menambahkan sosmed lain:
+  <a href="https://linkedin.com/in/USERNAME" target="_blank">
+    <img src="https://skillicons.dev/icons?i=linkedin&theme=dark" alt="LinkedIn" height="44" />
+  </a>
+  <a href="mailto:youremail@gmail.com">
+    <img src="https://skillicons.dev/icons?i=gmail&theme=dark" alt="Email" height="44" />
+  </a>
+  -->
+</p>
+
+---
+
+<h2 align="center">⚒️ Tech Stack</h2>
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,bootstrap,js,ts,react&theme=dark&perline=6" alt="Frontend Stack" />
+  <br />
+  <img src="https://skillicons.dev/icons?i=nextjs,php,laravel,rust,git,github&theme=dark&perline=6" alt="Fullstack & Tools" />
+</p>
+
+---
+
+<h2 align="center">📊 GitHub Stats</h2>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=nans30&theme=dark&hide_border=false&background=0D1117&border=4A3B22&stroke=4A3B22&ring=D4A843&fire=C93B3B&currStreakNum=F5E6C8&sideNums=F5E6C8&currStreakLabel=D4A843&sideLabels=B8B2A6&dates=8B949E" alt="GitHub Streak" />
+</p>
+
+<p align="center">
+  <img height="165" src="./profile/stats.svg" alt="nans30's Chronicle" />
   <img height="165" src="./profile/top-langs.svg" alt="Most Used Languages" />
+</p>
+
+---
+
+<h2 align="center">📈 Activity Graph</h2>
+
+<p align="center">
+  <img src="./profile/activity-graph.svg" alt="Ciarán's Contribution Chronicle" width="100%" />
 </p>
