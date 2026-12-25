@@ -21,13 +21,21 @@ I care about readable code, interfaces that hold up on small screens, and shippi
 ### Stack
 
 <p align="center">
-  <img src="./profile/stack.svg" alt="Arsenal and Tools: HTML5, CSS3, Bootstrap, JavaScript, TypeScript, React, Next.js, PHP, Laravel, Rust, Git, GitHub" width="860" height="232" />
+  <img src="https://skillicons.dev/icons?i=html,css,bootstrap,js,ts,react,nextjs,php,laravel,rust,git,github&theme=dark&perline=12" alt="Tech Stack: HTML5, CSS3, Bootstrap, JavaScript, TypeScript, React, Next.js, PHP, Laravel, Rust, Git, GitHub" height="48" />
 </p>
 
 ### Activity
 
 <p align="center">
-  <img src="./profile/activity-graph.svg" alt="Contribution Chronicle over the last 30 days" width="860" height="248" />
+  <a href="https://github.com/nans30">
+    <img src="https://streak-stats.demolab.com?user=nans30&theme=dark&hide_border=false&background=0D1117&border=2B2F36&stroke=2B2F36&ring=CFA54A&fire=A8282A&currStreakNum=E6DFD3&sideNums=E6DFD3&currStreakLabel=CFA54A&sideLabels=8B949E&dates=8B949E" alt="Real-time GitHub Streak" width="495" height="195" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/nans30">
+    <img src="./profile/activity-graph.svg" alt="Contribution Chronicle over the last 30 days" width="860" height="248" />
+  </a>
 </p>
 
 <p align="center">
