@@ -33,7 +33,7 @@ I care about readable code, interfaces that hold up on small screens, and shippi
 </p>
 
 <p align="center">
-  <img src="./profile/codex-stats.svg" alt="GitHub Ledger and Language Masteries" width="860" height="204" />
+  <img src="./profile/ledger.svg" alt="GitHub Ledger and Language Masteries" width="860" height="204" />
 </p>
 
 <!--

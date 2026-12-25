@@ -105,7 +105,7 @@ jobs:
             </svg>`;
 
             const fs = await import("node:fs/promises");
-            await fs.writeFile("profile/codex-stats.svg", codexStatsSvg);
+            await fs.writeFile("profile/ledger.svg", codexStatsSvg);
           })();
           EOF
 
