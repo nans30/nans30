@@ -21,7 +21,9 @@ I care about readable code, interfaces that hold up on small screens, and shippi
 ### Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,bootstrap,js,ts,react,nextjs,php,laravel,rust,git,github&theme=dark&perline=12" alt="Tech Stack: HTML5, CSS3, Bootstrap, JavaScript, TypeScript, React, Next.js, PHP, Laravel, Rust, Git, GitHub" height="48" />
+  <img src="https://skillicons.dev/icons?i=html,css,tailwind,bootstrap,js,ts,react,nextjs,vite,threejs&theme=dark&perline=10" alt="Frontend and Languages: HTML5, CSS3, Tailwind CSS, Bootstrap, JavaScript, TypeScript, React, Next.js, Vite, Three.js" height="48" />
+  <br />
+  <img src="https://skillicons.dev/icons?i=nodejs,php,laravel,py,rust,postgres,mysql,git,github&theme=dark&perline=9" alt="Backend, Databases, and Tools: Node.js, PHP, Laravel, Python, Rust, PostgreSQL, MySQL, Git, GitHub" height="48" />
 </p>
 
 ### Activity
